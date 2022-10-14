@@ -53,10 +53,10 @@ To use this package you need an html page. This can be a physical html file or t
 
 ### The HTML explained
 
-**Substituting strings**
+**Substituting strings** - 
 For any values that needs to be substituted, they're enclosed in curly brackets and matches the keys in $data array which will be explained below. In the HTML above, {user.name} is a string that is going to be substituted from the given $data array. 
 
-**Substituting lists**
+**Substituting lists** - 
 To substitute or populate a list on the html, you have to enclose the section on the html inside <%=list dataset="clients" =%>. This means this section will use a list called 'clients' from the dataset to populate the section. This is equivalent to:
 
 ```
@@ -115,7 +115,31 @@ PHP code can be added as below (All values in curly brackets will be substituted
 endcode-->
 ```
 
-Additionally, you can also add PHP code inside a <%=list dataset="yourarray" =%> to add logic.
+The code above will return ```<h2>List of Clients {clients.total}</h2>``` if {clients.total} is greater than 0, else it will return ```<h2>No Records!</h2>```. This can also be written as:
+
+```
+<!--php-code
+    $MESSAGE = ('{clients.total}' > 0) ? '<h2>List of Clients {clients.total}</h2>' : '<h2>No Records!</h2>';
+    return $MESSAGE;
+endcode-->
+```
+
+Or,
+
+```
+<!--php-code
+     $MESSAGE = '';
+     if ('{clients.total}' > 0){
+         $MESSAGE = '<h2>List of Clients {clients.total}</h2>';
+     }else{
+         $MESSAGE = '<h2>No Records!</h2>';
+     }
+
+     return $MESSAGE; // always add a return statement
+endcode-->
+```
+
+It does not matter how you write your PHP Code, as long an it is a valid PHP Code. Additionally, you can also add PHP code inside a <%=list dataset="yourarray" =%> to add logic.
 
 ```
 <table>
@@ -138,7 +162,7 @@ Additionally, you can also add PHP code inside a <%=list dataset="yourarray" =%>
 </table>
 ```
 
-PHP should be enclosed inside <!--php-code endcode-->. 
+PHP should be enclosed inside ```<!--php-code endcode-->```. 
 
 **More examples:**
 
