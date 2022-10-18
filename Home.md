@@ -57,7 +57,49 @@ To use this package you need an html page. This can be a physical html file or t
 For any values that needs to be substituted, they're enclosed in curly brackets and matches the keys in $data array which will be explained below. In the HTML above, {user.name} is a string that is going to be substituted from the given $data array. 
 
 **Substituting lists** - 
-To substitute or populate a list on the html, you have to enclose the section on the html inside <%=list dataset="clients" =%>. This means this section will use a list called 'clients' from the dataset to populate the section. This is equivalent to:
+Lists can be populate on the html using the following:
+* <%=list dataset="clients" --YOUR CONTENT GOES HERE-- =%>
+* <%=dataset.map("clients") -YOUR CONTENT GOES HERE-- =%>
+* <%=foreach("clients") -YOUR CONTENT GOES HERE-- =%>
+* <%=for("clients") -YOUR CONTENT GOES HERE-- =%>
+
+### Populating a list using list dataset
+```
+<ul>
+    <%=list dataset="products"
+    <li>{products.name} {products.desc}</li>
+    =%>
+</ul>
+ ```
+
+### Populating a list using dataset.map()
+ ```
+<ul>
+    <%=dataset.map("products")
+    <li>{products.name} {products.desc}</li>
+    =%>
+</ul>
+ ```
+
+### Populating a list using foreach()
+ ```
+<ul>
+    <%=foreach("products")
+    <li>{products.name} {products.desc}</li>
+    =%>
+</ul>
+ ```
+
+### Populating a list using for()
+ ```
+<ul>
+    <%=for("products")
+    <li>{products.name} {products.desc}</li>
+    =%>
+</ul>
+ ```
+
+This means this section will use a list called 'clients' from the dataset to populate the section. This is equivalent to:
 
 ```
 <?php
@@ -72,6 +114,8 @@ foreach ($clients as $client)
 }
 ?>
 ```
+
+View the documentation [here](https://permanentlink.co.za/HTMLParser/documentation/)
 
 ## Parsing the HTML
 
